@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import Recuerdo from '../components/Recuerdo.tsx';
+import HeroFoto from '../components/HeroFoto.tsx';
+import { dias } from '../data/itinerario';
+
+const lugares = dias.flatMap((d) =>
+  d.paradas.map((p) => ({ id: p.id, nombre: p.titulo.split('—')[0].trim() })),
+);
+const totalParadas = lugares.length;
+---
+<Base
+  titulo="Recuerdo · Trujillo"
+  desc="El recuerdo del viaje de Christian y Andrea a Trujillo: las fotos, el diario, los números y los momentos."
+>
+
+<header class="hero">
+  <HeroFoto client:load />
+  <div class="wrap">
+    <p class="eyebrow">Christian &amp; Andrea</p>
+    <h1>Recuerdo</h1>
+    <p class="fechas">Todo lo que el viaje va dejando.</p>
+    <p class="hero-nota">Fotos, diario, números y momentos — en una sola página.</p>
+  </div>
+  <svg class="friso" viewBox="0 0 640 34" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <pattern id="olas-recuerdo" width="40" height="34" patternUnits="userSpaceOnUse">
+        <path d="M0 34 V14 H8 V6 H20 V14 H28 V22 H40 V34 Z" fill="#F3E9DA"/>
+      </pattern>
+    </defs>
+    <rect width="640" height="34" fill="url(#olas-recuerdo)"/>
+  </svg>
+</header>
+
+<main class="wrap">
+  <Recuerdo client:load lugares={lugares} totalParadas={totalParadas} />
+</main>
+
+</Base>

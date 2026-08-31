@@ -1,0 +1,15 @@
+{
+  "name": "Viaje a Trujillo · Christian & Andrea",
+  "short_name": "Trujillo",
+  "description": "Itinerario, álbum y diario del viaje de Christian y Andrea a Trujillo: la boda, Chan Chan, Huanchaco y las Huacas de Moche.",
+  "lang": "es",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#1F4E79",
+  "theme_color": "#1F4E79",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

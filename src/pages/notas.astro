@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import {
+  Compass, Shirt, CalendarX, CarTaxiFront, Gift, Home, Plane, Camera,
+  BellRing, Smartphone,
+} from 'lucide-react';
+---
+<Base
+  titulo="Notas · Trujillo"
+  desc="Notas prácticas del viaje de Christian y Andrea a Trujillo: clima, movilidad, alojamiento, vuelos y recordatorios."
+  activo="notas"
+>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Trujillo 2026</p>
+    <h1>Notas</h1>
+    <p class="fechas">Lo práctico del viaje, siempre a la mano.</p>
+    <p class="hero-nota">Clima, movilidad, vuelos y datos del alojamiento.</p>
+  </div>
+  <svg class="friso" viewBox="0 0 640 34" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <pattern id="olas-notas" width="40" height="34" patternUnits="userSpaceOnUse">
+        <path d="M0 34 V14 H8 V6 H20 V14 H28 V22 H40 V34 Z" fill="#F3E9DA"/>
+      </pattern>
+    </defs>
+    <rect width="640" height="34" fill="url(#olas-notas)"/>
+  </svg>
+</header>
+
+<main class="wrap">
+  <aside class="notas">
+    <h2><Compass size={20} /> Para no olvidar</h2>
+    <ul>
+      <li><Shirt size={16} /><span><strong>Abrigo:</strong> Trujillo en agosto está entre 14 y 20 °C con viento — viniendo de Iquitos se sentirá frío. Casacas para el atardecer en Huanchaco y la noche en Laredo.</span></li>
+      <li><CalendarX size={16} /><span><strong>Los lunes cierran</strong> Chan Chan y las Huacas: todo lo arqueológico va antes del domingo.</span></li>
+      <li><CarTaxiFront size={16} /><span><strong>Movilidad:</strong> para Chan Chan y Huanchaco conviene negociar un taxi que lleve, espere y regrese.</span></li>
+      <li><Gift size={16} /><span><strong>Recuerdo obligatorio:</strong> King Kong de manjar blanco para llevar a Iquitos.</span></li>
+      <li><Home size={16} /><span><strong>Alojamiento:</strong> Urb. Las Quintanas (frente a SUNAT, cerca del Coliseo Gran Chimú). Check-in jue 27 (entrada coordinada desde 8:30 am) · check-out dom 30, 12 pm.</span></li>
+      <li><Plane size={16} /><span><strong>Vuelos (LATAM, todo A320):</strong> ida jue 27 — IQT 00:05 → LIM 01:55 (LA2165), LIM 04:20 → TRU 05:35 (LA2131). Regreso dom 30 — TRU 22:35 → LIM 23:50 (LA2080), LIM 03:10 → IQT 05:00 lun 31 (LA2231).</span></li>
+      <li><Camera size={16} /><span><strong>Fotos y checks:</strong> el rombo de cada parada marca lo ya vivido (se comparte entre los dos), y el botón de foto sube imágenes al álbum del lugar. PIN: el día y mes de la boda.</span></li>
+      <li><BellRing size={16} /><span><strong>Recordatorios:</strong> en <a class="mapa" href="/avisos">Avisos</a> toca «Añadir el viaje a mi calendario» — el celular avisará 30 minutos antes de cada parada.</span></li>
+      <li><Smartphone size={16} /><span><strong>Instalar como app:</strong> en el celular, abre el menú del navegador y elige «Añadir a pantalla de inicio». Queda como app y funciona incluso sin señal.</span></li>
+    </ul>
+  </aside>
+</main>
+
+</Base>

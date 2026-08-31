@@ -1,0 +1,28 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "itinerario",
+  "main": "./src/worker.ts",
+  "compatibility_date": "2026-08-01",
+  "routes": [{ "pattern": "trujillo.carevalojesus.com", "custom_domain": true }],
+  "workers_dev": true,
+  "durable_objects": {
+    "bindings": [{ "name": "VIAJE", "class_name": "Viaje" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Viaje"] }],
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS"
+  },
+  "observability": { "enabled": true },
+  "kv_namespaces": [
+    { "binding": "KV", "id": "889d9552ad7f44758ee14a4c8162ec68" },
+    { "binding": "SESSION", "id": "889d9552ad7f44758ee14a4c8162ec68" }
+  ],
+  "r2_buckets": [
+    { "binding": "FOTOS", "bucket_name": "itinerario-fotos" }
+  ],
+  "d1_databases": [
+    { "binding": "DB", "database_name": "itinerario-db", "database_id": "7027ec2a-827b-498a-9760-d956991e2a23" }
+  ]
+}

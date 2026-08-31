@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro';
+import HeroFoto from '../components/HeroFoto.tsx';
+import { restaurantes, zonas } from '../data/restaurantes';
+import { MapPin, Star } from 'lucide-react';
+---
+<Base
+  titulo="Comer · Trujillo"
+  desc="Dónde comer en Trujillo y Huanchaco: los restaurantes del viaje de Christian y Andrea, con ubicación y puntuación."
+  activo="comer"
+>
+
+<header class="hero">
+  <HeroFoto client:load />
+  <div class="wrap">
+    <p class="eyebrow">Trujillo 2026</p>
+    <h1>Comer</h1>
+    <p class="fechas">Los restaurantes del viaje, elegidos con cariño.</p>
+    <p class="hero-nota">Ceviche al mediodía, norteño en la noche.</p>
+  </div>
+  <svg class="friso" viewBox="0 0 640 34" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <pattern id="olas-comer" width="40" height="34" patternUnits="userSpaceOnUse">
+        <path d="M0 34 V14 H8 V6 H20 V14 H28 V22 H40 V34 Z" fill="#F3E9DA"/>
+      </pattern>
+    </defs>
+    <rect width="640" height="34" fill="url(#olas-comer)"/>
+  </svg>
+</header>
+
+<main class="wrap comer-pagina">
+  {zonas.map((zona) => (
+    <section class="comer-zona">
+      <h2>{zona}</h2>
+      {restaurantes.filter((r) => r.zona === zona).map((r) => (
+        <article class="resto">
+          <div class="resto-cab">
+            <h3>{r.nombre}</h3>
+            <span class="resto-punt"><Star size={13} fill="currentColor" /> {r.puntuacion.toFixed(1)}</span>
+          </div>
+          {r.plan && <span class="resto-plan">📅 {r.plan}</span>}
+          <p class="resto-esp">{r.especialidad}</p>
+          <div class="resto-pie">
+            <span class="resto-dir">{r.direccion}</span>
+            <a class="mapa" href={r.mapa} target="_blank" rel="noopener">
+              <MapPin size={14} /> Ver en Maps
+            </a>
+          </div>
+        </article>
+      ))}
+    </section>
+  ))}
+  <p class="nota-calendario">Puntuaciones referenciales según reseñas públicas (Google y Tripadvisor).</p>
+</main>
+
+</Base>

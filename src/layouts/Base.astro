@@ -1,0 +1,205 @@
+---
+import '../styles/global.css';
+import pkg from '../../package.json';
+import { ClientRouter } from 'astro:transitions';
+
+const fechaBuild = new Date().toLocaleDateString('es-PE', {
+  day: 'numeric',
+  month: 'short',
+  year: 'numeric',
+  timeZone: 'America/Lima',
+});
+import Bienvenida from '../components/Bienvenida.tsx';
+import { Heart, Route, Images, StickyNote, BellRing, Wallet, UtensilsCrossed } from 'lucide-react';
+
+interface Props {
+  titulo?: string;
+  desc?: string;
+  activo?: 'itinerario' | 'album' | 'gastos' | 'comer' | 'notas' | 'avisos';
+}
+const {
+  titulo = 'Viaje a Trujillo · Christian & Andrea',
+  desc = 'El viaje de Christian y Andrea a Trujillo: la boda, Chan Chan, Huanchaco y las Huacas de Moche. Itinerario, álbum de fotos y diario, del 27 al 31 de agosto de 2026.',
+  activo = 'itinerario',
+} = Astro.props;
+const canonica = new URL(Astro.url.pathname, Astro.site);
+const imagen = new URL('/icon-512.png', Astro.site);
+---
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>{titulo}</title>
+<meta name="description" content={desc}>
+<link rel="canonical" href={canonica}>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Viaje a Trujillo">
+<meta property="og:title" content={titulo}>
+<meta property="og:description" content={desc}>
+<meta property="og:url" content={canonica}>
+<meta property="og:image" content={imagen}>
+<meta property="og:locale" content="es_PE">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content={titulo}>
+<meta name="twitter:description" content={desc}>
+<meta name="twitter:image" content={imagen}>
+<meta name="theme-color" content="#1F4E79">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Trujillo">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Karla:ital,wght@0,400;0,600;0,700;1,400&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<ClientRouter />
+</head>
+<body>
+
+<nav class="menu" aria-label="Secciones">
+  <div class="wrap">
+    <a class="menu-brand" href="/"><Heart size={15} fill="currentColor" /> Trujillo</a>
+    <a class:list={['item', { activo: activo === 'itinerario' }]} href="/">
+      <Route size={16} /><span>Itinerario</span>
+    </a>
+    <a class:list={['item', { activo: activo === 'album' }]} href="/album">
+      <Images size={16} /><span>Álbum</span>
+    </a>
+    <a class:list={['item', { activo: activo === 'gastos' }]} href="/gastos">
+      <Wallet size={16} /><span>Gastos</span>
+    </a>
+    <a class:list={['item', { activo: activo === 'comer' }]} href="/comer">
+      <UtensilsCrossed size={16} /><span>Comer</span>
+    </a>
+    <a class:list={['item', { activo: activo === 'notas' }]} href="/notas">
+      <StickyNote size={16} /><span>Notas</span>
+    </a>
+    <a class:list={['item', { activo: activo === 'avisos' }]} href="/avisos">
+      <BellRing size={16} /><span>Avisos</span>
+    </a>
+  </div>
+</nav>
+
+<Bienvenida client:load />
+
+<slot />
+
+<footer>
+  <p class="f-titulo">Trujillo, agosto 2026</p>
+  <p>Un viaje de Christian &amp; Andrea — entre huacas, mar y una boda.</p>
+  <a class="f-recuerdo" href="/recuerdo">✨ Ver el recuerdo del viaje</a>
+  <div class="f-creditos">
+    <p>v{pkg.version} · actualizada el {fechaBuild}</p>
+    <p>Hecha con ♥ por Christian, con ayuda de Claude · Astro + React sobre Cloudflare</p>
+    <p>Diseño inspirado en los frisos de Chan Chan · Iconos de Lucide · Mapas de Google</p>
+    <p>Fotos de los lugares: Wikimedia Commons (licencias libres CC)</p>
+  </div>
+</footer>
+
+<nav class="tabbar" aria-label="Navegación inferior">
+  <a class:list={{ activo: activo === 'itinerario' }} href="/">
+    <Route size={20} /><span>Itinerario</span>
+  </a>
+  <a class:list={{ activo: activo === 'album' }} href="/album">
+    <Images size={20} /><span>Álbum</span>
+  </a>
+  <a class:list={{ activo: activo === 'gastos' }} href="/gastos">
+    <Wallet size={20} /><span>Gastos</span>
+  </a>
+  <a class:list={{ activo: activo === 'comer' }} href="/comer">
+    <UtensilsCrossed size={20} /><span>Comer</span>
+  </a>
+  <a class:list={{ activo: activo === 'notas' }} href="/notas">
+    <StickyNote size={20} /><span>Notas</span>
+  </a>
+  <a class:list={{ activo: activo === 'avisos' }} href="/avisos">
+    <BellRing size={20} /><span>Avisos</span>
+  </a>
+</nav>
+
+<div class="instalar" id="instalar" hidden>
+  <span id="instalar-texto"></span>
+  <button type="button" id="instalar-boton" hidden>Instalar</button>
+  <button type="button" id="instalar-cerrar" aria-label="Cerrar">✕</button>
+</div>
+
+<div class="instalar" id="actualizar" hidden>
+  <span>⬆️ Hay una versión nueva de la app</span>
+  <button type="button" id="actualizar-boton">Actualizar</button>
+</div>
+
+<script>
+  // Actualización automática: buscar nueva versión al volver a la app y cada 30 min.
+  let actualizacionPendiente = false;
+  const mostrarActualizar = () => document.getElementById('actualizar')?.removeAttribute('hidden');
+
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('/sw.js').then((reg) => {
+      const buscar = () => reg.update().catch(() => {});
+      setInterval(buscar, 30 * 60_000);
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) buscar();
+      });
+    });
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (actualizacionPendiente) return;
+      actualizacionPendiente = true;
+      // en segundo plano: recarga silenciosa; en uso: botón para no interrumpir
+      if (document.hidden) location.reload();
+      else mostrarActualizar();
+    });
+  }
+
+  // El evento de instalación llega una sola vez por sesión: se guarda a nivel de módulo.
+  let evento: any = null;
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    evento = e;
+    document.dispatchEvent(new CustomEvent('instalable'));
+  });
+
+  // El DOM se reemplaza en cada navegación SPA: recablear los banners en cada page-load.
+  document.addEventListener('astro:page-load', () => {
+    document.getElementById('actualizar-boton')?.addEventListener('click', () => location.reload());
+    if (actualizacionPendiente) mostrarActualizar();
+
+    const banner = document.getElementById('instalar');
+    const texto = document.getElementById('instalar-texto');
+    const boton = document.getElementById('instalar-boton') as HTMLButtonElement | null;
+    const cerrar = document.getElementById('instalar-cerrar');
+    if (!banner || !texto || !boton || !cerrar) return;
+
+    const oculto = (() => { try { return localStorage.getItem('instalar-oculto'); } catch { return '1'; } })();
+    const instalada =
+      matchMedia('(display-mode: standalone)').matches || (navigator as any).standalone;
+    if (instalada || oculto) return;
+
+    const mostrar = () => {
+      texto.textContent = '📲 Lleva el viaje como app en tu celular';
+      boton.hidden = false;
+      banner.hidden = false;
+    };
+    if (evento) mostrar();
+    document.addEventListener('instalable', mostrar, { once: true });
+    if (/iphone|ipad|ipod/i.test(navigator.userAgent)) {
+      texto.textContent = '📲 Para instalar: toca Compartir (□↑) y «Añadir a pantalla de inicio»';
+      banner.hidden = false;
+    }
+
+    boton.addEventListener('click', async () => {
+      if (!evento) return;
+      evento.prompt();
+      await evento.userChoice;
+      banner.hidden = true;
+    });
+    cerrar.addEventListener('click', () => {
+      banner.hidden = true;
+      try { localStorage.setItem('instalar-oculto', '1'); } catch {}
+    });
+  });
+</script>
+
+</body>
+</html>

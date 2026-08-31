@@ -1,0 +1,183 @@
+---
+import Base from '../layouts/Base.astro';
+import { dias } from '../data/itinerario';
+import Check from '../components/Check.tsx';
+import Album from '../components/Album.tsx';
+import Diario from '../components/Diario.tsx';
+import Portada from '../components/Portada.tsx';
+import HeroFoto from '../components/HeroFoto.tsx';
+import { MapPin, ChevronRight, Map as MapIcon } from 'lucide-react';
+
+// Ruta completa del viaje en Google Maps (todas las paradas en orden).
+const rutaGoogle =
+  'https://www.google.com/maps/dir/' +
+  [
+    '-8.081,-79.109',    // aeropuerto
+    '-8.1036,-79.0312',  // alojamiento
+    '-8.111,-79.029',    // centro
+    '-8.099,-79.075',    // Chan Chan
+    '-8.078,-79.121',    // Huanchaco
+    '-8.083,-78.9777',   // Laredo (recepción)
+    '-8.1697,-79.0043',  // Huacas de Moche
+  ].join('/');
+---
+<Base activo="itinerario">
+
+<header class="hero">
+  <HeroFoto client:load />
+  <div class="wrap">
+    <p class="eyebrow">Christian &amp; Andrea</p>
+    <h1>Trujillo</h1>
+    <p class="fechas">Jueves 27 — Lunes 31 de agosto, 2026</p>
+    <p class="hero-nota">La ciudad de la eterna primavera, una boda y el mar de Huanchaco — los dos.</p>
+  </div>
+  <!-- Friso de olas escalonadas de Chan Chan -->
+  <svg class="friso" viewBox="0 0 640 34" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <pattern id="olas" width="40" height="34" patternUnits="userSpaceOnUse">
+        <path d="M0 34 V14 H8 V6 H20 V14 H28 V22 H40 V34 Z" fill="#F3E9DA"/>
+      </pattern>
+    </defs>
+    <rect width="640" height="34" fill="url(#olas)"/>
+  </svg>
+</header>
+
+<nav class="dias-nav" aria-label="Días del viaje">
+  <div class="wrap">
+    <a href="#jueves">Jue 27</a>
+    <a href="#viernes">Vie 28</a>
+    <a href="#sabado" class="boda">Sáb 29 ♥</a>
+    <a href="#domingo">Dom 30</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  {dias.map((dia) => (
+    <section class="dia" id={dia.id} data-fecha={dia.fecha} data-num={dia.num}>
+      <div class="dia-cab"><span class="dia-num">{dia.num}</span><h2>{dia.titulo}</h2></div>
+      {dia.boda && <span class="sello-boda">♥ Matrimonio</span>}
+      <p class="dia-sub">{dia.sub}</p>
+      <Portada client:visible paradas={dia.paradas.map((p) => p.id)} />
+      <div class="paradas">
+        {dia.paradas.map((p) => (
+          <div class="parada" data-t={p.t}>
+            <div class="parada-cab">
+              <span class="hora">{p.hora}</span>
+              <Check client:load id={p.id} titulo={p.titulo.split('—')[0].trim()} />
+            </div>
+            <h3>
+              <a class="parada-link" href={`/parada/${p.id}/`} title="Ver tips, datos y fotos de esta parada">
+                {p.titulo} <ChevronRight size={16} aria-hidden="true" />
+              </a>
+            </h3>
+            {p.foto && <img class="foto-lugar" src={p.foto} alt={`Foto de ${p.titulo}`} loading="lazy" />}
+            <p set:html={p.desc} />
+            <div class="enlaces">
+              {p.mapa && (
+                <a class="mapa" href={p.mapa} target="_blank" rel="noopener">
+                  <MapPin size={14} /> Ver en Maps
+                </a>
+              )}
+            </div>
+            <Album client:visible parada={p.id} />
+            <Diario client:visible parada={p.id} />
+          </div>
+        ))}
+      </div>
+    </section>
+  ))}
+
+  <section class="ficha mapa-ruta">
+    <h2><MapIcon size={19} /> Ruta del viaje</h2>
+    <iframe
+      src="https://maps.google.com/maps?q=Trujillo,Peru&z=12&output=embed"
+      title="Mapa de Trujillo"
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+      allowfullscreen
+    ></iframe>
+    <a class="boton-mapa" href={rutaGoogle} target="_blank" rel="noopener">
+      <MapPin size={16} /> Abrir la ruta completa en Google Maps
+    </a>
+  </section>
+
+</main>
+
+<script>
+  let intervaloAhora: ReturnType<typeof setInterval> | undefined;
+
+  const hoyStr = () => {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  };
+
+  // Marca la parada en curso; se reevalúa cada minuto para la app que queda abierta.
+  function marcarAhora(): HTMLElement | undefined {
+    const d = new Date();
+    const minutos = d.getHours() * 60 + d.getMinutes();
+    document.querySelectorAll('.parada.ahora').forEach((p) => p.classList.remove('ahora'));
+    let actual: HTMLElement | undefined;
+    for (const p of document.querySelectorAll<HTMLElement>(`[data-fecha="${hoyStr()}"] .parada[data-t]`)) {
+      const [h, m] = p.dataset.t!.split(':').map(Number);
+      if (h * 60 + m <= minutos) actual = p;
+    }
+    actual?.classList.add('ahora');
+    return actual;
+  }
+
+  // Con el router SPA el DOM se reemplaza al navegar: iniciar en cada page-load.
+  document.addEventListener('astro:page-load', () => {
+    clearInterval(intervaloAhora);
+    const nav = document.querySelector('.dias-nav');
+    const main = document.querySelector('main.wrap');
+    if (!nav || !main) return; // no estamos en el itinerario
+
+    const fecha = hoyStr();
+    const actual = marcarAhora();
+    intervaloAhora = setInterval(marcarAhora, 60_000);
+
+    // Tabs: un día a la vez. Sin JS la página muestra todo (fallback).
+    const secciones = [...document.querySelectorAll<HTMLElement>('section.dia')];
+    const tabs = [...document.querySelectorAll<HTMLAnchorElement>('.dias-nav a')];
+    main.classList.add('con-tabs');
+
+    function abrir(id: string) {
+      secciones.forEach((s) => s.classList.toggle('abierto', s.id === id));
+      tabs.forEach((a) => {
+        if (a.hash === `#${id}`) a.setAttribute('aria-current', 'true');
+        else a.removeAttribute('aria-current');
+      });
+    }
+
+    tabs.forEach((a) =>
+      a.addEventListener('click', (e) => {
+        e.preventDefault();
+        const id = a.hash.slice(1);
+        abrir(id);
+        history.replaceState(null, '', `#${id}`);
+        window.scrollTo({ top: 0 });
+      }),
+    );
+
+    // día inicial: el del hash, o el de hoy si estamos de viaje, o el primero
+    const ids = secciones.map((s) => s.id);
+    const inicial =
+      (ids.includes(location.hash.slice(1)) && location.hash.slice(1)) ||
+      secciones.find((s) => s.dataset.fecha === fecha)?.id ||
+      ids[0];
+    abrir(inicial);
+
+    // al abrir en el día de hoy, llevar la vista directo a la parada en curso
+    if (!location.hash && actual && document.getElementById(inicial)?.contains(actual))
+      setTimeout(() => actual.scrollIntoView({ block: 'center' }), 150);
+
+    // asignación directa: un solo handler aunque se navegue varias veces
+    window.onhashchange = () => {
+      const id = location.hash.slice(1);
+      if (ids.includes(id)) abrir(id);
+    };
+  });
+</script>
+
+</Base>

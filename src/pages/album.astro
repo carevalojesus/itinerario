@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import Galeria from '../components/Galeria.tsx';
+import HeroFoto from '../components/HeroFoto.tsx';
+import { dias } from '../data/itinerario';
+
+const lugares = dias.flatMap((d) =>
+  d.paradas.map((p) => ({ id: p.id, titulo: p.titulo, dia: `${d.num} de agosto` })),
+);
+---
+<Base
+  titulo="Álbum · Trujillo"
+  desc="El álbum del viaje de Christian y Andrea a Trujillo — las fotos de cada lugar, subidas durante el viaje."
+  activo="album"
+>
+
+<header class="hero">
+  <HeroFoto client:load />
+  <div class="wrap">
+    <p class="eyebrow">Nuestro álbum</p>
+    <h1>Fotos</h1>
+    <p class="fechas">Los recuerdos del viaje, lugar por lugar.</p>
+    <p class="hero-nota">Cada parada del itinerario suma sus fotos aquí.</p>
+  </div>
+  <svg class="friso" viewBox="0 0 640 34" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <pattern id="olas-album" width="40" height="34" patternUnits="userSpaceOnUse">
+        <path d="M0 34 V14 H8 V6 H20 V14 H28 V22 H40 V34 Z" fill="#F3E9DA"/>
+      </pattern>
+    </defs>
+    <rect width="640" height="34" fill="url(#olas-album)"/>
+  </svg>
+</header>
+
+<main class="wrap">
+  <Galeria client:load lugares={lugares} />
+</main>
+
+</Base>

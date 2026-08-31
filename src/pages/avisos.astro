@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import Avisos from '../components/Avisos.tsx';
+import { CalendarPlus } from 'lucide-react';
+---
+<Base
+  titulo="Avisos · Trujillo"
+  desc="Los avisos del viaje de Christian y Andrea: fotos, checks, diario y gastos del otro, y los recordatorios del calendario."
+  activo="avisos"
+>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Trujillo 2026</p>
+    <h1>Avisos</h1>
+    <p class="fechas">Lo que hizo el otro, para no perderse nada.</p>
+    <p class="hero-nota">Fotos, checks, diario y gastos — al instante.</p>
+  </div>
+  <svg class="friso" viewBox="0 0 640 34" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <pattern id="olas-avisos" width="40" height="34" patternUnits="userSpaceOnUse">
+        <path d="M0 34 V14 H8 V6 H20 V14 H28 V22 H40 V34 Z" fill="#F3E9DA"/>
+      </pattern>
+    </defs>
+    <rect width="640" height="34" fill="url(#olas-avisos)"/>
+  </svg>
+</header>
+
+<main class="wrap avisos-pagina">
+  <a class="boton-mapa boton-calendario" href="/recordatorios.ics">
+    <CalendarPlus size={16} /> Añadir el viaje a mi calendario
+  </a>
+  <p class="nota-calendario">El celular avisará 30 minutos antes de cada parada del itinerario.</p>
+
+  <Avisos client:load />
+</main>
+
+</Base>

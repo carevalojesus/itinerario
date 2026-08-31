@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import Gastos from '../components/Gastos.tsx';
+import { dias } from '../data/itinerario';
+
+const lugares = dias.flatMap((d) =>
+  d.paradas.map((p) => ({ id: p.id, nombre: p.titulo.split('—')[0].trim() })),
+);
+---
+<Base
+  titulo="Gastos · Trujillo"
+  desc="Las cuentas del viaje de Christian y Andrea a Trujillo, anotadas entre los dos."
+  activo="gastos"
+>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Cuentas del viaje</p>
+    <h1>Gastos</h1>
+    <p class="fechas">Anoten cada gasto en dos toques — se suma solo.</p>
+    <p class="hero-nota">Compartido entre los dos, en tiempo real.</p>
+  </div>
+  <svg class="friso" viewBox="0 0 640 34" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <pattern id="olas-gastos" width="40" height="34" patternUnits="userSpaceOnUse">
+        <path d="M0 34 V14 H8 V6 H20 V14 H28 V22 H40 V34 Z" fill="#F3E9DA"/>
+      </pattern>
+    </defs>
+    <rect width="640" height="34" fill="url(#olas-gastos)"/>
+  </svg>
+</header>
+
+<main class="wrap">
+  <Gastos client:load lugares={lugares} />
+</main>
+
+</Base>

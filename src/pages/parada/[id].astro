@@ -1,0 +1,73 @@
+---
+import Base from '../../layouts/Base.astro';
+import { dias } from '../../data/itinerario';
+import Check from '../../components/Check.tsx';
+import Album from '../../components/Album.tsx';
+import Diario from '../../components/Diario.tsx';
+import HeroFoto from '../../components/HeroFoto.tsx';
+import { ArrowLeft, MapPin, Lightbulb, Sparkles, Images as ImagesIcon } from 'lucide-react';
+
+export function getStaticPaths() {
+  return dias.flatMap((dia) =>
+    dia.paradas.map((parada) => ({ params: { id: parada.id }, props: { dia, parada } })),
+  );
+}
+
+const { dia, parada } = Astro.props;
+const nombreDia = { jueves: 'Jueves', viernes: 'Viernes', sabado: 'Sábado', domingo: 'Domingo' }[dia.id];
+const nombreCorto = parada.titulo.split('—')[0].trim();
+---
+<Base titulo={`${nombreCorto} · Trujillo`} desc={parada.detalle}>
+
+<header class="hero" class:list={{ 'hero-boda': dia.boda }}>
+  <HeroFoto client:load paradas={[parada.id]} respaldo={parada.foto} />
+  <div class="wrap">
+    <p class="eyebrow">{nombreDia} {dia.num} de agosto · {parada.hora}</p>
+    <h1 class="chico">{parada.titulo}</h1>
+  </div>
+  <svg class="friso" viewBox="0 0 640 34" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <pattern id={`olas-${parada.id}`} width="40" height="34" patternUnits="userSpaceOnUse">
+        <path d="M0 34 V14 H8 V6 H20 V14 H28 V22 H40 V34 Z" fill="#F3E9DA"/>
+      </pattern>
+    </defs>
+    <rect width="640" height="34" fill={`url(#olas-${parada.id})`}/>
+  </svg>
+</header>
+
+<main class="wrap ficha-parada">
+
+  <div class="ficha-cab">
+    <a class="volver" href={`/#${dia.id}`}><ArrowLeft size={15} /> Itinerario</a>
+    <Check client:load id={parada.id} titulo={nombreCorto} />
+  </div>
+
+  <p class="ficha-detalle">{parada.detalle}</p>
+
+  <div class="ficha-acciones">
+    {parada.mapa && (
+      <a class="boton-mapa" href={parada.mapa} target="_blank" rel="noopener">
+        <MapPin size={16} /> Ver en Maps
+      </a>
+    )}
+  </div>
+
+  <section class="ficha">
+    <h2><Lightbulb size={19} /> Tips</h2>
+    <ul>{parada.tips.map((t) => <li>{t}</li>)}</ul>
+  </section>
+
+  <section class="ficha">
+    <h2><Sparkles size={19} /> Datos curiosos</h2>
+    <ul>{parada.datos.map((d) => <li>{d}</li>)}</ul>
+  </section>
+
+  <section class="ficha">
+    <h2><ImagesIcon size={19} /> Fotos y diario</h2>
+    <Album client:load parada={parada.id} />
+    <Diario client:load parada={parada.id} />
+  </section>
+
+</main>
+
+</Base>
